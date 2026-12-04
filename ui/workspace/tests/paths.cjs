@@ -1,0 +1,15 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const ts = require('../../node_modules/typescript');
+const source = fs.readFileSync(path.join(__dirname, '../src/paths.ts'), 'utf8');
+const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+const api = {};
+vm.runInNewContext(compiled, { exports: api });
+assert.ok(api.sameProject('E:/Projects/sample-project', '\\\\?\\E:\\Projects\\sample-project'));
+assert.ok(api.sameProject('e:/projects/Sample-Project/', 'E:\\Projects\\sample-project'));
+assert.ok(api.sameProject('\\\\?\\UNC\\server\\share\\project', '\\\\SERVER\\share\\project'));
+assert.ok(!api.sameProject('/home/User/project', '/home/user/project'));
+assert.ok(!api.sameProject('E:/Projects/one', 'E:/Projects/two'));
+console.log('Windows extended paths, UNC, casing, trailing separators, distinct projects: OK');

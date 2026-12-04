@@ -1,0 +1,33 @@
+[package]
+name = "goose-workspace"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+default-run = "goose-workspace"
+
+[[bin]]
+name = "goose-workspace"
+path = "src/main.rs"
+
+[[bin]]
+name = "goose-workspace-portable"
+path = "src/main.rs"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[dependencies]
+anyhow.workspace = true
+base64.workspace = true
+goose = { version = "1.56.0", path = "../../../crates/goose", default-features = false, features = ["rustls-tls", "tree-sitter", "chat-recall"] }
+portable-pty = "0.9"
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "process", "io-util", "sync", "time"] }
+uuid = { workspace = true, features = ["v4"] }
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }

@@ -1,0 +1,20 @@
+{
+  "private": true,
+  "workspaces": [
+    "goose-acp-client",
+    "goose-acp",
+    "desktop",
+    "workspace",
+    "goose-binary/*"
+  ],
+  "scripts": {
+    "start": "pnpm --filter goose-workspace start",
+    "package:desktop": "pnpm --filter goose-workspace package",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.1"
+  }
+}
